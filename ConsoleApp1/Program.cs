@@ -11,7 +11,7 @@ namespace Program360
             string[] justMatches = new string[matches.Length - 1];
             justMatches = matches.Skip(1).ToArray();
             List<Team> leaderboard = new List<Team>();
-            PopulateLeaderboard(leaderboard, matches[1], matches[2]);
+            PopulateLeaderboard(leaderboard, justMatches);
             Console.WriteLine("Running...");
             foreach (var match in justMatches)
             {
@@ -49,14 +49,19 @@ namespace Program360
             leaderboard.Sort();
             leaderboard.Reverse();
             PrintLeaderboard(leaderboard);
-
-            string[] rankings = new string[]{
+            string[] rankings = new string[leaderboard.Count+1];
+            rankings[0] = groupName;
+            for (int i=0; i<leaderboard.Count; i++)
+            {
+                rankings[i+1] = $"{i+1}) " + leaderboard[i];
+            }
+            /*string[] rankings = new string[]{
                 groupName,
                 "1) " + leaderboard[0],
                 "2) " + leaderboard[1],
                 "3) " + leaderboard[2],
                 "4) " + leaderboard[3],
-            };
+            };*/
         
             return rankings;
         }
@@ -99,17 +104,31 @@ namespace Program360
         /// Populates the leaderboard with names of the 4 teams of the group
         /// </summary>
         /// <param name="board">The leaderboard instance</param>
-        /// <param name="firstMatch">The first match</param>
-        /// <param name="secondMatch">The second match</param>
-        /// <remarks>This assumes the first 2 matches always contain all 4 teams
-        /// and that there will be exactly 4 teams in the group</remarks>
+        /// <param name="matchList">The list of only matches unparsed</param>
         private static void PopulateLeaderboard(List<Team> board, 
-            string firstMatch, string secondMatch)
+            string[] matchList)
         {
-            board.Add(new Team(firstMatch.Split('@')[0].Split('#')[0]));
-            board.Add(new Team(firstMatch.Split('@')[1].Split('#')[1]));
-            board.Add(new Team(secondMatch.Split('@')[0].Split('#')[0]));
-            board.Add(new Team(secondMatch.Split('@')[1].Split('#')[1]));
+            List<string> teamNames = new List<string>();
+            
+            for (int i = 0; i < matchList.Length; i++)
+            {
+                string teamA = matchList[i].Split('@')[0].Split('#')[0];
+                string teamB = matchList[i].Split('@')[1].Split('#')[1];
+
+                if (!teamNames.Contains(teamA))
+                {
+                    teamNames.Add(teamA);
+                }
+                if (!teamNames.Contains(teamB))
+                {
+                    teamNames.Add(teamB);
+                }
+            }
+
+            foreach (var teamName in teamNames)
+            {
+                board.Add(new Team(teamName));
+            }
         }
         
         /// <summary>
@@ -156,11 +175,11 @@ namespace Program360
                 "France#1@2#South Africa" 
             };
             string[] output= Soccer.getRankings(input);
-            Console.WriteLine(output[0]);
-            Console.WriteLine(output[1]);
-            Console.WriteLine(output[2]);
-            Console.WriteLine(output[3]);
-            Console.WriteLine(output[4]);
+            foreach (var stat in output)
+            {
+                Console.WriteLine(stat);
+            }
+            
         }
     }
 }

@@ -1668,19 +1668,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Sam Rodgers\\.nuget\\packages\\": {}
+    "C:\\Users\\01056842\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Sam Rodgers\\RiderProjects\\ConsoleApp1\\TestWorldCup\\TestWorldCup.csproj",
+      "projectUniqueName": "C:\\Users\\01056842\\RiderProjects\\WorldCup\\TestWorldCup\\TestWorldCup.csproj",
       "projectName": "TestWorldCup",
-      "projectPath": "C:\\Users\\Sam Rodgers\\RiderProjects\\ConsoleApp1\\TestWorldCup\\TestWorldCup.csproj",
-      "packagesPath": "C:\\Users\\Sam Rodgers\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Sam Rodgers\\RiderProjects\\ConsoleApp1\\TestWorldCup\\obj\\",
+      "projectPath": "C:\\Users\\01056842\\RiderProjects\\WorldCup\\TestWorldCup\\TestWorldCup.csproj",
+      "packagesPath": "C:\\Users\\01056842\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\01056842\\RiderProjects\\WorldCup\\TestWorldCup\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Sam Rodgers\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\01056842\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
@@ -1692,8 +1692,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "C:\\Users\\Sam Rodgers\\RiderProjects\\ConsoleApp1\\ConsoleApp1\\ConsoleApp1.csproj": {
-              "projectPath": "C:\\Users\\Sam Rodgers\\RiderProjects\\ConsoleApp1\\ConsoleApp1\\ConsoleApp1.csproj"
+            "C:\\Users\\01056842\\RiderProjects\\WorldCup\\ConsoleApp1\\ConsoleApp1.csproj": {
+              "projectPath": "C:\\Users\\01056842\\RiderProjects\\WorldCup\\ConsoleApp1\\ConsoleApp1.csproj"
             }
           }
         }
@@ -1739,7 +1739,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Users\\Sam Rodgers\\.dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

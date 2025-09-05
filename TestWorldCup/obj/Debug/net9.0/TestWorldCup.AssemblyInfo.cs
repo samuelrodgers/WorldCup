@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TestWorldCup")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4bf7fc1ac5a158faea37964714f6397930d67ac7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+218123cc7c3210e6470070b0735d0a23d42f4b66")]
 [assembly: System.Reflection.AssemblyProductAttribute("TestWorldCup")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TestWorldCup")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
