@@ -8,6 +8,10 @@ namespace Program360
         {
             string[] rankings = new string[matches.Length];
             string groupName = matches[0]; 
+            string[] justMatches = new string[matches.Length - 1];
+            justMatches = matches.Skip(1).ToArray();
+            List<Team> leaderboard = new List<Team>();
+            
             Console.WriteLine("Running...");
             
             
@@ -17,20 +21,30 @@ namespace Program360
             //    representing the results of a match. This in 
             //    itself needs to be parsed
             
-            
-            //TODO Create data structures to store data relating
-            //    to the results of the matches
-            // Need to dynamically store a list of teams
-            //      - list of tuples?
-            // List<(string, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16)>
-            //TODO I need to create a whole ass class for each Team smh
-            
             //  Use a function to go through a match result
-            //    and store information
-            var ((aName, aGoals, aPoints), 
-                (bName, bGoals, bPoints)) = parseMatch(matches[4]);
-            Console.WriteLine($"{aName} scored {aGoals} goals and earned {aPoints} points");
-            Console.WriteLine($"{bName} scored {bGoals} goals and earned {bPoints} points");
+            //    and store information. Example:
+            // var ((aName, aGoals, aPoints), 
+            //     (bName, bGoals, bPoints)) = parseMatch(matches[4]);
+            // Console.WriteLine($"{aName} scored {aGoals} goals and earned {aPoints} points");
+            // Console.WriteLine($"{bName} scored {bGoals} goals and earned {bPoints} points");
+            
+            // Loop through each match and store information in a Team object
+            foreach (var match in justMatches)
+            {
+                var ((aName, aGoals, aPoints), 
+                    (bName, bGoals, bPoints)) = parseMatch(match);
+                foreach (var team in leaderboard)
+                {
+                    if (team.name.Equals(aName))
+                    {
+                        //TODO create function for the following line
+                        //updateTeam(team, aGoals, aPoints, bGoals);
+                        // -----------
+                        // This should do all the calculations updating 
+                        // values b-i
+                    }
+                }
+            }
             
             //TODO Convert data types into specified String 
             //    format for output
@@ -45,18 +59,18 @@ namespace Program360
         /// <param name="match"></param>
         /// <returns> a Tuple of two Tuples with each
         /// containing the team's information</returns>
-        private static ((string aName, Int16 aGoals, Int16 aPoints), 
-            (string bName, Int16 bGoals, Int16 bPoints)) parseMatch(string match)
+        private static ((string aName, int aGoals, int aPoints), 
+            (string bName, int bGoals, int bPoints)) parseMatch(string match)
         {
             // Separate all the information 
             string teamA = match.Split('@')[0];
             string teamB = match.Split('@')[1];
             string aName = teamA.Split('#')[0];
-            Int16 aGoals = Convert.ToInt16(teamA.Split('#')[1]);
+            int aGoals = Convert.ToInt16(teamA.Split('#')[1]);
             string bName = teamB.Split('#')[1];
-            Int16 bGoals = Convert.ToInt16(teamB.Split('#')[0]);
-            Int16 aPoints = 0;
-            Int16 bPoints = 0;
+            int bGoals = Convert.ToInt16(teamB.Split('#')[0]);
+            int aPoints = 0;
+            int bPoints = 0;
             
             // Point Logic
             if (aGoals > bGoals)
