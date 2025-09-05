@@ -11,7 +11,7 @@ namespace Program360
             string[] justMatches = new string[matches.Length - 1];
             justMatches = matches.Skip(1).ToArray();
             List<Team> leaderboard = new List<Team>();
-            
+            populateLeaderboard(leaderboard, matches[1], matches[2]);
             Console.WriteLine("Running...");
             
             
@@ -56,7 +56,7 @@ namespace Program360
         /// <summary>
         /// Analyzes a match from its initial string form
         /// </summary>
-        /// <param name="match"></param>
+        /// <param name="match">One unparsed item from matches string[]</param>
         /// <returns> a Tuple of two Tuples with each
         /// containing the team's information</returns>
         private static ((string aName, int aGoals, int aPoints), 
@@ -86,6 +86,36 @@ namespace Program360
 
             return ((aName, aGoals, aPoints), (bName, bGoals, bPoints));
             
+        }
+
+        /// <summary>
+        /// Populates the leaderboard with names of the 4 teams of the group
+        /// </summary>
+        /// <param name="board">The leaderboard instance</param>
+        /// <param name="firstMatch">The first match</param>
+        /// <param name="secondMatch">The second match</param>
+        /// <remarks>This assumes the first 2 matches always contain all 4 teams
+        /// and that there will be exactly 4 teams in the group</remarks>
+        private static void populateLeaderboard(List<Team> board, 
+            string firstMatch, string secondMatch)
+        {
+            board.Add(new Team(firstMatch.Split('@')[0].Split('#')[0]));
+            board.Add(new Team(firstMatch.Split('@')[1].Split('#')[1]));
+            board.Add(new Team(secondMatch.Split('@')[0].Split('#')[0]));
+            board.Add(new Team(secondMatch.Split('@')[1].Split('#')[1]));
+        }
+        
+        /// <summary>
+        /// Modifies the Team object passed in to reflect
+        /// their performance in a match
+        /// </summary>
+        /// <param name="team">The team being updated</param>
+        /// <param name="goals">The number of goals they scored</param>
+        /// <param name="points">The number of points they got</param>
+        /// <param name="opGoals">The number of goals the opponent scored</param>
+        private static void updateTeam(Team team, int goals, int points, int opGoals)
+        {
+            // TODO this is where most of the logic goes for stat tracking
         }
         static void Main(string[] args)
         {

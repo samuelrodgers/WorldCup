@@ -3,7 +3,7 @@
 public struct Team : IComparable<Team>
 {
     public string name;
-    public Int16 points;
+    public int points;
     public int gamesPlayed;
     public int gamesWon;
     public int gamesTied;
@@ -12,6 +12,18 @@ public struct Team : IComparable<Team>
     public int goalsScored;
     public int goalsAgainst;
     
+    public Team(string teamName) 
+    {
+        this.name = teamName;
+        this.points = 0;
+        this.gamesPlayed = 0;
+        this.gamesWon = 0;
+        this.gamesTied = 0;
+        this.gamesLost = 0;
+        this.goalDiff = 0;
+        this.goalsScored = 0;
+        this.goalsAgainst = 0;
+    }
     public int CompareTo(Team other)
     {
         return this.name.CompareTo(other.name);
