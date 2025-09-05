@@ -37,6 +37,7 @@ namespace Program360
                         // -----------
                         // This should do all the calculations updating 
                         // values b-i
+                        UpdateTeam(team, aGoals, aPoints, bGoals);
                     }
                     else
                     {
@@ -47,6 +48,7 @@ namespace Program360
                     if (team.name.Equals(bName))
                     {
                         // same thing as above if statement
+                        UpdateTeam(team, bGoals, bPoints, aGoals);
                     }
                     else
                     {
@@ -54,6 +56,10 @@ namespace Program360
                         // should always be in the list
                     }
                 }
+                
+                Console.WriteLine(match);
+                PrintLeaderboard(leaderboard);
+                Console.WriteLine();
             }
             
             //TODO Convert data types into specified String 
@@ -137,6 +143,15 @@ namespace Program360
             team.goalsScored = goals;
             team.goalsAgainst = opGoals;
         }
+
+        private static void PrintLeaderboard(List<Team> board)
+        {
+            foreach (var team in board)
+            {
+                Console.WriteLine(team.ToString());
+            }
+        }
+        
         static void Main(string[] args)
         {
             string[] input = new string[] {
