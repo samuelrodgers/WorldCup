@@ -6,7 +6,7 @@ namespace Program360
     {
         public static string[] getRankings(string[] matches)
         {
-            string[] rankings = new string[matches.Length];
+
             string groupName = matches[0]; 
             string[] justMatches = new string[matches.Length - 1];
             justMatches = matches.Skip(1).ToArray();
@@ -48,10 +48,16 @@ namespace Program360
 
             leaderboard.Sort();
             leaderboard.Reverse();
-            
             PrintLeaderboard(leaderboard);
-            
-            
+
+            string[] rankings = new string[]{
+                groupName,
+                "1) " + leaderboard[0],
+                "2) " + leaderboard[1],
+                "3) " + leaderboard[2],
+                "4) " + leaderboard[3],
+            };
+        
             return rankings;
         }
         /// <summary>
@@ -124,9 +130,9 @@ namespace Program360
             else if (points == 0) { team.gamesLost += 1;}
             else { /** This should be an error **/}
 
-            team.goalDiff = goals - opGoals;
-            team.goalsScored = goals;
-            team.goalsAgainst = opGoals;
+            team.goalDiff += goals - opGoals;
+            team.goalsScored += goals;
+            team.goalsAgainst += opGoals;
             //Console.WriteLine(team);
         }
 
@@ -149,7 +155,12 @@ namespace Program360
                 "Mexico#0@1#Uruguay",
                 "France#1@2#South Africa" 
             };
-            Soccer.getRankings(input);
+            string[] output= Soccer.getRankings(input);
+            Console.WriteLine(output[0]);
+            Console.WriteLine(output[1]);
+            Console.WriteLine(output[2]);
+            Console.WriteLine(output[3]);
+            Console.WriteLine(output[4]);
         }
     }
 }
