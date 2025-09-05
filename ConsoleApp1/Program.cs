@@ -13,6 +13,11 @@ namespace Program360
             List<Team> leaderboard = new List<Team>();
             PopulateLeaderboard(leaderboard, matches[1], matches[2]);
             Console.WriteLine("Running...");
+            foreach (var match in justMatches)
+            {
+                Console.WriteLine(match);
+            }
+            Console.WriteLine();
             
             // Use a function to go through a match result
             //    and store information. Example:
@@ -27,35 +32,11 @@ namespace Program360
                 var ((aName, aGoals, aPoints), 
                     (bName, bGoals, bPoints)) = ParseMatch(match);
                 
-                // Update values for both teams in the match
-                foreach (var team in leaderboard)
-                {
-                    if (team.name.Equals(aName))
-                    {
-                        //TODO create function for the following line
-                        //UpdateTeam(team, aGoals, aPoints, bGoals);
-                        // -----------
-                        // This should do all the calculations updating 
-                        // values b-i
-                        UpdateTeam(team, aGoals, aPoints, bGoals);
-                    }
-                    else
-                    {
-                        // Could throw an exception here, the team
-                        // should always be in the list
-                    }
-
-                    if (team.name.Equals(bName))
-                    {
-                        // same thing as above if statement
-                        UpdateTeam(team, bGoals, bPoints, aGoals);
-                    }
-                    else
-                    {
-                        // Could throw an exception here, the team
-                        // should always be in the list
-                    }
-                }
+                Team teamA = leaderboard.Find(o => o.name == aName);
+                Team teamB = leaderboard.Find(o => o.name == bName);
+                
+                UpdateTeam(ref teamA, aGoals, aPoints, bGoals);
+                UpdateTeam(ref teamB, bGoals, bPoints, aGoals);
                 
                 Console.WriteLine(match);
                 PrintLeaderboard(leaderboard);
@@ -129,7 +110,7 @@ namespace Program360
         /// <param name="goals">The number of goals they scored</param>
         /// <param name="points">The number of points they got</param>
         /// <param name="opGoals">The number of goals the opponent scored</param>
-        private static void UpdateTeam(Team team, int goals, int points, int opGoals)
+        private static void UpdateTeam(ref Team team, int goals, int points, int opGoals)
         {
             // TODO this is where most of the logic goes for stat tracking
             team.points += points;
@@ -142,6 +123,7 @@ namespace Program360
             team.goalDiff = goals - opGoals;
             team.goalsScored = goals;
             team.goalsAgainst = opGoals;
+            //Console.WriteLine(team);
         }
 
         private static void PrintLeaderboard(List<Team> board)

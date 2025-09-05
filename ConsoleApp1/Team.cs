@@ -1,6 +1,6 @@
 ﻿namespace Program360;
 
-public struct Team
+public class Team : IComparable<Team>
 {
     public string name;
     public int points;
@@ -23,6 +23,10 @@ public struct Team
         this.goalDiff = 0;
         this.goalsScored = 0;
         this.goalsAgainst = 0;
+    }
+    public int CompareTo(Team other)
+    {
+        return this.name.CompareTo(other.name);
     }
     
     public override string ToString()
