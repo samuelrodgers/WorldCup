@@ -11,20 +11,13 @@ namespace Program360
             string[] justMatches = new string[matches.Length - 1];
             justMatches = matches.Skip(1).ToArray();
             List<Team> leaderboard = new List<Team>();
-            populateLeaderboard(leaderboard, matches[1], matches[2]);
+            PopulateLeaderboard(leaderboard, matches[1], matches[2]);
             Console.WriteLine("Running...");
             
-            
-            //TODO parse string array "matches"
-            //  - Index 0 is the name of the group
-            //  - Each string in subsequent indexes is a string
-            //    representing the results of a match. This in 
-            //    itself needs to be parsed
-            
-            //  Use a function to go through a match result
+            // Use a function to go through a match result
             //    and store information. Example:
             // var ((aName, aGoals, aPoints), 
-            //     (bName, bGoals, bPoints)) = parseMatch(matches[4]);
+            //     (bName, bGoals, bPoints)) = ParseMatch(matches[4]);
             // Console.WriteLine($"{aName} scored {aGoals} goals and earned {aPoints} points");
             // Console.WriteLine($"{bName} scored {bGoals} goals and earned {bPoints} points");
             
@@ -32,16 +25,33 @@ namespace Program360
             foreach (var match in justMatches)
             {
                 var ((aName, aGoals, aPoints), 
-                    (bName, bGoals, bPoints)) = parseMatch(match);
+                    (bName, bGoals, bPoints)) = ParseMatch(match);
+                
+                // Update values for both teams in the match
                 foreach (var team in leaderboard)
                 {
                     if (team.name.Equals(aName))
                     {
                         //TODO create function for the following line
-                        //updateTeam(team, aGoals, aPoints, bGoals);
+                        //UpdateTeam(team, aGoals, aPoints, bGoals);
                         // -----------
                         // This should do all the calculations updating 
                         // values b-i
+                    }
+                    else
+                    {
+                        // Could throw an exception here, the team
+                        // should always be in the list
+                    }
+
+                    if (team.name.Equals(bName))
+                    {
+                        // same thing as above if statement
+                    }
+                    else
+                    {
+                        // Could throw an exception here, the team
+                        // should always be in the list
                     }
                 }
             }
@@ -60,7 +70,7 @@ namespace Program360
         /// <returns> a Tuple of two Tuples with each
         /// containing the team's information</returns>
         private static ((string aName, int aGoals, int aPoints), 
-            (string bName, int bGoals, int bPoints)) parseMatch(string match)
+            (string bName, int bGoals, int bPoints)) ParseMatch(string match)
         {
             // Separate all the information 
             string teamA = match.Split('@')[0];
@@ -96,7 +106,7 @@ namespace Program360
         /// <param name="secondMatch">The second match</param>
         /// <remarks>This assumes the first 2 matches always contain all 4 teams
         /// and that there will be exactly 4 teams in the group</remarks>
-        private static void populateLeaderboard(List<Team> board, 
+        private static void PopulateLeaderboard(List<Team> board, 
             string firstMatch, string secondMatch)
         {
             board.Add(new Team(firstMatch.Split('@')[0].Split('#')[0]));
@@ -113,7 +123,7 @@ namespace Program360
         /// <param name="goals">The number of goals they scored</param>
         /// <param name="points">The number of points they got</param>
         /// <param name="opGoals">The number of goals the opponent scored</param>
-        private static void updateTeam(Team team, int goals, int points, int opGoals)
+        private static void UpdateTeam(Team team, int goals, int points, int opGoals)
         {
             // TODO this is where most of the logic goes for stat tracking
         }
