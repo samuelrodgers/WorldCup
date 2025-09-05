@@ -9,10 +9,7 @@ namespace Program360
             string[] rankings = new string[matches.Length];
             string groupName = matches[0]; 
             Console.WriteLine("Running...");
-            var ((aName, aGoals, aPoints), 
-                (bName, bGoals, bPoints)) = parseMatch(matches[4]);
-            Console.WriteLine($"{aName} scored {aGoals} goals and earned {aPoints} points");
-            Console.WriteLine($"{bName} scored {bGoals} goals and earned {bPoints} points");
+            
             
             //TODO parse string array "matches"
             //  - Index 0 is the name of the group
@@ -25,13 +22,15 @@ namespace Program360
             //    to the results of the matches
             // Need to dynamically store a list of teams
             //      - list of tuples?
+            // List<(string, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16)>
+            //TODO I need to create a whole ass class for each Team smh
             
-            //TODO Write functions to go through match results 
+            //  Use a function to go through a match result
             //    and store information
-            // This will be a function that analyzes one match
-            //  and returns string[]
-            //  [teamA, goalsScored, pointsGained,
-            //  teamB, goalsScored, pointsGained]
+            var ((aName, aGoals, aPoints), 
+                (bName, bGoals, bPoints)) = parseMatch(matches[4]);
+            Console.WriteLine($"{aName} scored {aGoals} goals and earned {aPoints} points");
+            Console.WriteLine($"{bName} scored {bGoals} goals and earned {bPoints} points");
             
             //TODO Convert data types into specified String 
             //    format for output
