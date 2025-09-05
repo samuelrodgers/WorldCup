@@ -26,7 +26,35 @@ public class Team : IComparable<Team>
     }
     public int CompareTo(Team other)
     {
-        return this.name.CompareTo(other.name);
+        //return this.points.CompareTo(other.points);
+        if (this.points != other.points)
+        {
+            return this.points.CompareTo(other.points);
+        }
+        if (this.gamesWon != other.gamesWon)
+        {
+            return this.gamesWon.CompareTo(other.gamesWon);
+        }
+        if (this.goalDiff != other.goalDiff)
+        {
+            return this.goalDiff.CompareTo(other.goalDiff);
+        }
+        if (this.goalsScored != other.goalsScored)
+        {
+            return this.goalsScored.CompareTo(other.goalsScored);
+        }
+        if (this.gamesPlayed != other.gamesPlayed)
+        {
+            return other.gamesPlayed.CompareTo(this.gamesPlayed);
+        }
+        if (this.name != other.name)
+        {
+            return this.name.CompareTo(other.name);
+        }
+        else
+        {
+            return 0;
+        }
     }
     
     public override string ToString()

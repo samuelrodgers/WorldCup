@@ -45,7 +45,11 @@ namespace Program360
             
             //TODO Convert data types into specified String 
             //    format for output
+
+            leaderboard.Sort();
+            leaderboard.Reverse();
             
+            PrintLeaderboard(leaderboard);
             
             
             return rankings;
