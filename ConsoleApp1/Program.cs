@@ -126,6 +126,16 @@ namespace Program360
         private static void UpdateTeam(Team team, int goals, int points, int opGoals)
         {
             // TODO this is where most of the logic goes for stat tracking
+            team.points += points;
+            team.gamesPlayed += 1;
+            if (points == 3) { team.gamesWon += 1;}
+            else if (points == 1) { team.gamesTied += 1;}
+            else if (points == 0) { team.gamesLost += 1;}
+            else { /** This should be an error **/}
+
+            team.goalDiff = goals - opGoals;
+            team.goalsScored = goals;
+            team.goalsAgainst = opGoals;
         }
         static void Main(string[] args)
         {
