@@ -55,13 +55,6 @@ namespace Program360
             {
                 rankings[i+1] = $"{i+1}) " + leaderboard[i];
             }
-            /*string[] rankings = new string[]{
-                groupName,
-                "1) " + leaderboard[0],
-                "2) " + leaderboard[1],
-                "3) " + leaderboard[2],
-                "4) " + leaderboard[3],
-            };*/
         
             return rankings;
         }

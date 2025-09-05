@@ -49,7 +49,7 @@ public class Team : IComparable<Team>
         }
         if (this.name != other.name)
         {
-            return this.name.CompareTo(other.name);
+            return other.name.CompareTo(this.name);
         }
         else
         {
