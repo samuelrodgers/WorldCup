@@ -24,6 +24,30 @@ public class Team : IComparable<Team>
         this.goalsScored = 0;
         this.goalsAgainst = 0;
     }
+    
+    /// <summary>
+    /// Modifies this instance of Team to reflect 
+    /// their performance in a match
+    /// </summary>
+    /// <param name="team">The team being updated</param>
+    /// <param name="goals">The number of goals they scored</param>
+    /// <param name="points">The number of points they got</param>
+    /// <param name="opGoals">The number of goals the opponent scored</param>
+    public void UpdateTeam(int goals, int points, int opGoals)
+    {
+        // TODO this is where most of the logic goes for stat tracking
+        this.points += points;
+        this.gamesPlayed += 1;
+        if (points == 3) { this.gamesWon += 1;}
+        else if (points == 1) { this.gamesTied += 1;}
+        else if (points == 0) { this.gamesLost += 1;}
+        else { /** This should be an error **/}
+
+        this.goalDiff += goals - opGoals;
+        this.goalsScored += goals;
+        this.goalsAgainst += opGoals;
+    }
+    
     public int CompareTo(Team other)
     {
         //return this.points.CompareTo(other.points);

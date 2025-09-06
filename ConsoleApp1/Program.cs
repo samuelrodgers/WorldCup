@@ -35,8 +35,8 @@ namespace Program360
                 Team teamA = leaderboard.Find(o => o.name == aName);
                 Team teamB = leaderboard.Find(o => o.name == bName);
                 
-                UpdateTeam(ref teamA, aGoals, aPoints, bGoals);
-                UpdateTeam(ref teamB, bGoals, bPoints, aGoals);
+                teamA.UpdateTeam(aGoals, aPoints, bGoals);
+                teamB.UpdateTeam(bGoals, bPoints, aGoals);
                 
                 Console.WriteLine(match);
                 PrintLeaderboard(leaderboard);
@@ -132,21 +132,21 @@ namespace Program360
         /// <param name="goals">The number of goals they scored</param>
         /// <param name="points">The number of points they got</param>
         /// <param name="opGoals">The number of goals the opponent scored</param>
-        private static void UpdateTeam(ref Team team, int goals, int points, int opGoals)
-        {
-            // TODO this is where most of the logic goes for stat tracking
-            team.points += points;
-            team.gamesPlayed += 1;
-            if (points == 3) { team.gamesWon += 1;}
-            else if (points == 1) { team.gamesTied += 1;}
-            else if (points == 0) { team.gamesLost += 1;}
-            else { /** This should be an error **/}
-
-            team.goalDiff += goals - opGoals;
-            team.goalsScored += goals;
-            team.goalsAgainst += opGoals;
-            //Console.WriteLine(team);
-        }
+        // private static void UpdateTeam(ref Team team, int goals, int points, int opGoals)
+        // {
+        //     // TODO this is where most of the logic goes for stat tracking
+        //     team.points += points;
+        //     team.gamesPlayed += 1;
+        //     if (points == 3) { team.gamesWon += 1;}
+        //     else if (points == 1) { team.gamesTied += 1;}
+        //     else if (points == 0) { team.gamesLost += 1;}
+        //     else { /** This should be an error **/}
+        //
+        //     team.goalDiff += goals - opGoals;
+        //     team.goalsScored += goals;
+        //     team.goalsAgainst += opGoals;
+        //     //Console.WriteLine(team);
+        // }
 
         private static void PrintLeaderboard(List<Team> board)
         {
