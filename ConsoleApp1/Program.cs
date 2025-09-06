@@ -6,27 +6,14 @@ namespace Program360
     {
         public static string[] getRankings(string[] matches)
         {
-
+            // Initialize data storing objects
             string groupName = matches[0]; 
             string[] justMatches = new string[matches.Length - 1];
             justMatches = matches.Skip(1).ToArray();
             List<Team> leaderboard = new List<Team>();
             PopulateLeaderboard(leaderboard, justMatches);
-            Console.WriteLine("Running...");
-            foreach (var match in justMatches)
-            {
-                Console.WriteLine(match);
-            }
-            Console.WriteLine();
             
-            // Use a function to go through a match result
-            //    and store information. Example:
-            // var ((aName, aGoals, aPoints), 
-            //     (bName, bGoals, bPoints)) = ParseMatch(matches[4]);
-            // Console.WriteLine($"{aName} scored {aGoals} goals and earned {aPoints} points");
-            // Console.WriteLine($"{bName} scored {bGoals} goals and earned {bPoints} points");
-            
-            // Loop through each match and store information in a Team object
+            // Loop through each match and store and update each Team object
             foreach (var match in justMatches)
             {
                 var ((aName, aGoals, aPoints), 
@@ -37,20 +24,14 @@ namespace Program360
                 
                 teamA.UpdateTeam(aGoals, aPoints, bGoals);
                 teamB.UpdateTeam(bGoals, bPoints, aGoals);
-                
-                Console.WriteLine(match);
-                PrintLeaderboard(leaderboard);
-                Console.WriteLine();
             }
             
-            //TODO Convert data types into specified String 
-            //    format for output
-
+            // Calculate final rankings
             leaderboard.Sort();
             leaderboard.Reverse();
-            PrintLeaderboard(leaderboard);
             string[] rankings = new string[leaderboard.Count+1];
             rankings[0] = groupName;
+            // Add final rankings to the leaderboard
             for (int i=0; i<leaderboard.Count; i++)
             {
                 rankings[i+1] = $"{i+1}) " + leaderboard[i];
@@ -124,54 +105,8 @@ namespace Program360
             }
         }
         
-        /// <summary>
-        /// Modifies the Team object passed in to reflect
-        /// their performance in a match
-        /// </summary>
-        /// <param name="team">The team being updated</param>
-        /// <param name="goals">The number of goals they scored</param>
-        /// <param name="points">The number of points they got</param>
-        /// <param name="opGoals">The number of goals the opponent scored</param>
-        // private static void UpdateTeam(ref Team team, int goals, int points, int opGoals)
-        // {
-        //     // TODO this is where most of the logic goes for stat tracking
-        //     team.points += points;
-        //     team.gamesPlayed += 1;
-        //     if (points == 3) { team.gamesWon += 1;}
-        //     else if (points == 1) { team.gamesTied += 1;}
-        //     else if (points == 0) { team.gamesLost += 1;}
-        //     else { /** This should be an error **/}
-        //
-        //     team.goalDiff += goals - opGoals;
-        //     team.goalsScored += goals;
-        //     team.goalsAgainst += opGoals;
-        //     //Console.WriteLine(team);
-        // }
-
-        private static void PrintLeaderboard(List<Team> board)
-        {
-            foreach (var team in board)
-            {
-                Console.WriteLine(team.ToString());
-            }
-        }
-        
         static void Main(string[] args)
         {
-            string[] input = new string[] {
-                "World Cup 2010: Group A",
-                "South Africa#1@1#Mexico",
-                "Uruguay#0@0#France",
-                "South Africa#0@3#Uruguay",
-                "France#0@2#Mexico",
-                "Mexico#0@1#Uruguay",
-                "France#1@2#South Africa" 
-            };
-            string[] output= Soccer.getRankings(input);
-            foreach (var stat in output)
-            {
-                Console.WriteLine(stat);
-            }
             
         }
     }

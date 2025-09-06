@@ -37,15 +37,16 @@ public class Team : IComparable<Team>
     {
         // TODO this is where most of the logic goes for stat tracking
         this.points += points;
-        this.gamesPlayed += 1;
+        gamesPlayed += 1;
         if (points == 3) { this.gamesWon += 1;}
         else if (points == 1) { this.gamesTied += 1;}
         else if (points == 0) { this.gamesLost += 1;}
-        else { /** This should be an error **/}
+        else { throw new ArgumentException("Points must be 0, 1 or 3.", 
+            "points");}
 
-        this.goalDiff += goals - opGoals;
-        this.goalsScored += goals;
-        this.goalsAgainst += opGoals;
+        goalDiff += goals - opGoals;
+        goalsScored += goals;
+        goalsAgainst += opGoals;
     }
     
     public int CompareTo(Team other)
